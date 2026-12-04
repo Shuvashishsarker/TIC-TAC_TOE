@@ -1,0 +1,180 @@
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background-color: #5d9596;
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Arial, sans-serif;
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1rem;
+  max-width: 100%;
+}
+
+#game_name {
+  background-color: aliceblue;
+  color: rgb(215, 141, 107);
+  min-height: 2.5rem;
+  width: min(50rem, 90vw);
+  justify-content: center;
+  align-items: center;
+  display: flex;
+  border-radius: 1rem;
+  margin: 0.75rem 0;
+  padding: 0.4rem 1rem;
+}
+
+.players {
+  display: flex;
+  justify-content: center;
+  gap: 0.8rem;
+  margin-top: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.player {
+  background-color: rgba(21, 38, 55, 0.9);
+  color: #ef5959;
+  padding: 0.35rem 0.9rem;
+  border-radius: 0.6rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.display {
+  margin-top: 0.8rem;
+}
+
+.display h2 {
+  display: inline-block;
+  background-color: rgba(240, 248, 255, 0.92);
+  color: #102a43;
+  padding: 0.4rem 1.2rem;
+  border-radius: 0.7rem;
+  font-size: 1.15rem;
+  box-shadow: 0 2px 6px rgba(170, 132, 132, 0.08);
+}
+
+.container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 1rem 0;
+}
+
+.game {
+  position: relative;
+  height: 60vmin;
+  width: 60vmin;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 1.5vmin;
+}
+
+.win-line {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0.45rem;
+  background-color: #ffffff;
+  border-radius: 999px;
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.9);
+  transform: translate(-50%, -50%);
+  transform-origin: center;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 5;
+  transition:
+    width 0.25s ease,
+    opacity 0.2s ease;
+}
+
+.win-line.show {
+  opacity: 1;
+}
+
+.box {
+  height: 18vmin;
+  width: 18vmin;
+  border-radius: 1rem;
+  border: none;
+  box-shadow: 0 0 1rem rgba(28, 28, 28, 0.35);
+  font-size: 8vmin;
+  font-weight: 700;
+  color: rgb(195, 74, 74);
+  background-color: rgb(203, 203, 110);
+  cursor: pointer;
+  transition:
+    transform 0.16s ease,
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.box:hover:not(:disabled) {
+  transform: translateY(-3px) scale(1.03);
+  background-color: rgb(227, 227, 186);
+  box-shadow: 0 6px 14px rgba(28, 28, 28, 0.45);
+}
+
+.box:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.box:disabled {
+  cursor: default;
+}
+
+.box.win-box {
+  background-color: #2ecc71;
+  color: #ffffff;
+  transform: scale(1.05);
+  box-shadow: 0 0 18px rgba(46, 204, 113, 0.75);
+}
+
+#reset_button {
+  margin-top: 0.5rem;
+  padding: 0.75rem 1.8rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+  background-color: #c08772;
+  color: #0b1957;
+  border: none;
+  border-radius: 0.75rem;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  transition:
+    transform 0.18s ease,
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+#reset_button:hover {
+  background-color: #b0735d;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.22);
+}
+
+#reset_button:active {
+  transform: translateY(0) scale(0.97);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+#reset_button:focus-visible {
+  outline: 3px solid #f0f8ff;
+  outline-offset: 3px;
+}
