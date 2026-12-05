@@ -4,8 +4,18 @@ let statusText = document.querySelector("#turn_status");
 let winLine = document.querySelector(".win-line");
 
 let turn = true;
+let startingTurn = true;
 let count = 0;
 let isWinner = false;
+
+let player1Symbol = "X";
+let player2Symbol = "O";
+
+let player1Score = 0;
+let player2Score = 0;
+
+const player1El = document.getElementById("player1-label");
+const player2El = document.getElementById("player2-label");
 
 const winpatterns = [
   [0, 1, 2],
@@ -19,7 +29,6 @@ const winpatterns = [
 ];
 
 const winLineStyles = {
-  // Rows
   "0,1,2": {
     transform: "translate(-50%, calc(-50% - 19.5vmin)) rotate(0deg)",
     width: "52vmin",
@@ -32,8 +41,6 @@ const winLineStyles = {
     transform: "translate(-50%, calc(-50% + 19.5vmin)) rotate(0deg)",
     width: "52vmin",
   },
-
-  // Columns
   "0,3,6": {
     transform: "translate(calc(-50% - 19.5vmin), -50%) rotate(90deg)",
     width: "52vmin",
@@ -46,8 +53,6 @@ const winLineStyles = {
     transform: "translate(calc(-50% + 19.5vmin), -50%) rotate(90deg)",
     width: "52vmin",
   },
-
-  // Diagonals
   "0,4,8": {
     transform: "translate(-50%, -50%) rotate(45deg)",
     width: "68vmin",
@@ -61,6 +66,7 @@ const winLineStyles = {
 const showWinLine = (pattern) => {
   const key = pattern.join(",");
   const style = winLineStyles[key];
+
   if (!style || !winLine) return;
 
   winLine.style.transform = style.transform;
@@ -70,6 +76,7 @@ const showWinLine = (pattern) => {
 
 const hideWinLine = () => {
   if (!winLine) return;
+
   winLine.classList.remove("show");
   winLine.style.width = "0";
 };
@@ -86,11 +93,32 @@ const highlightWinner = (pattern) => {
   });
 };
 
+function updatePlayerLabels() {
+  player1El.textContent = `Player 1: ${player1Symbol}`;
+  player2El.textContent = `Player 2: ${player2Symbol}`;
+}
+
+function updateScores() {
+  document.getElementById("player1").innerText = player1Score;
+  document.getElementById("player2").innerText = player2Score;
+}
+
 const resetGame = () => {
-  turn = true;
+  startingTurn = !startingTurn;
+  turn = startingTurn;
+
+  [player1Symbol, player2Symbol] = [player2Symbol, player1Symbol];
+
   count = 0;
   isWinner = false;
-  statusText.innerText = "Move: Player 1";
+
+  updatePlayerLabels();
+
+  let firstPlayer = turn ? "Player 1" : "Player 2";
+  let firstSymbol = turn ? player1Symbol : player2Symbol;
+
+  statusText.innerText = `Move: ${firstPlayer} (${firstSymbol})`;
+
   hideWinLine();
 
   for (let box of boxes) {
@@ -98,20 +126,24 @@ const resetGame = () => {
     box.innerText = "";
     box.classList.remove("win-box");
   }
+
+  updateScores();
 };
 
 boxes.forEach((box) => {
   box.addEventListener("click", () => {
-    console.log("box was clicked");
+    if (isWinner || box.disabled) return;
+
     if (turn) {
-      box.innerText = "X";
-      statusText.innerText = "Move: Player 2";
+      box.innerText = player1Symbol;
+      statusText.innerText = `Move: Player 2 (${player2Symbol})`;
       turn = false;
     } else {
-      box.innerText = "O";
-      statusText.innerText = "Move: Player 1";
+      box.innerText = player2Symbol;
+      statusText.innerText = `Move: Player 1 (${player1Symbol})`;
       turn = true;
     }
+
     box.disabled = true;
     count++;
     checkWinner();
@@ -124,13 +156,27 @@ const checkWinner = () => {
     let posval2 = boxes[pattern[1]].innerText;
     let posval3 = boxes[pattern[2]].innerText;
 
-    if (posval1 != "" && posval2 != "" && posval3 != "") {
+    if (posval1 !== "" && posval2 !== "" && posval3 !== "") {
       if (posval1 === posval2 && posval2 === posval3) {
-        let winnerName = posval1 === "X" ? "Player 1" : "Player 2";
-        statusText.innerText = `Winner: ${winnerName}`;
+        let winnerName;
+
+        if (posval1 === player1Symbol) {
+          winnerName = "Player 1";
+          player1Score++;
+        } else {
+          winnerName = "Player 2";
+          player2Score++;
+        }
+
+        updateScores();
+
+        statusText.innerText = `Winner: ${winnerName} (${posval1})`;
+
         console.log("winner is ", winnerName);
+
         highlightWinner(pattern);
         showWinLine(pattern);
+
         isWinner = true;
         disableAllBoxes();
         return;
@@ -142,5 +188,10 @@ const checkWinner = () => {
     statusText.innerText = "There is no winner";
   }
 };
+
+updatePlayerLabels();
+updateScores();
+
+statusText.innerText = `Move: Player 1 (${player1Symbol})`;
 
 reserbtn.addEventListener("click", resetGame);
